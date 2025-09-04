@@ -33,7 +33,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - name: Setup Java
@@ -49,13 +49,15 @@ jobs:
         uses: actions/cache@v2.1.4
         with:
           path: ~/.gradle/caches
-          key: ${{ runner.os }}-gradle-caches-${{ hashFiles('**/*.gradle', '**/*.gradle.kts', 'gradle.properties') }}
+          key: ${{ runner.os }}-gradle-caches-${{ hashFiles('**/*.gradle', 
+            '**/*.gradle.kts', 'gradle.properties') }}
 
       - name: Setup Gradle Wrapper Cache
         uses: actions/cache@v2.1.4
         with:
           path: ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-wrapper-${{ hashFiles('**/gradle/wrapper/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-wrapper-${{ 
+            hashFiles('**/gradle/wrapper/gradle-wrapper.properties') }}
 
       - name: Set environment variables
         id: properties
@@ -80,6 +82,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ./build/distributions/${{ steps.properties.outputs.artifact }}
+          asset_path: ./build/distributions/${{ 
+            steps.properties.outputs.artifact }}
           asset_name: ${{ steps.properties.outputs.artifact }}
           asset_content_type: application/zip
